@@ -1435,6 +1435,7 @@ summary {
 }
 .editorial-promo h2 { margin: 15px 0 22px; }
 .editorial-promo p { max-width: 550px; margin-bottom: 21px; }
+.editorial-promo p a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .editorial-card {
   display: flex;
   flex-direction: column;

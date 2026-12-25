@@ -1,0 +1,158 @@
+/* Herramientas gratis: naipe de RivalWord, test, tablas y hoja para imprimir. */
+.miga { font-size: 14px !important; margin-bottom: 16px; }
+.editorial-shell a.button { color: #fff !important; text-decoration: none !important; }
+/* Nunito no trae ā ǐ ō ū: el romaji y el pinyin van enteros en la redonda del sistema, para que no se mezclen dos letras. */
+.r, .lectura, .celda small, .naipe-lectura, .trozos small { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
+.leyenda { font-size: 15px !important; } .junto { white-space: nowrap; }
+
+.tabla { width: 100%; border-collapse: collapse; margin: 18px 0 26px; }
+.tabla th, .tabla td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; font-size: 17px; line-height: 1.45; }
+.tabla th { font-size: 13px; font-weight: 800; color: var(--muted); }
+.tabla .grande { font-size: 1.25em; font-weight: 800; }
+.tabla .lectura, .tabla .menor { color: var(--muted); }
+.tabla small.lectura { display: block; font-size: 15px; font-weight: 400; }
+.tabla-nombres td:first-child { width: 34%; } .tabla-letras td { white-space: nowrap; } .tabla-letras td:nth-child(4) { white-space: normal; min-width: 170px; }
+.art-der, .art-die, .art-das { font-weight: 900; } .art-der { color: #7fb2ff; } .art-die { color: #ff8ca6; } .art-das { color: #5fd49b; }
+.tabla .cursiva { font: italic 1.45em Georgia, "Times New Roman", serif; }
+.tabla td:last-child:has(.voz) { width: 56px; text-align: right; }
+.desliza { overflow-x: auto; }
+
+.voz { width: 42px; height: 42px; flex: none; border: 1px solid var(--line); border-radius: 50%; background: #232c4b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238abcff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4z' fill='%238abcff'/%3E%3Cpath d='M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11'/%3E%3C/svg%3E") center / 22px no-repeat; }
+.voz:hover { border-color: var(--accent); }
+.sin-voz .voz { display: none; }
+.aviso-voz { display: none; }
+.sin-voz .aviso-voz { display: block; }
+
+/* El naipe de la app: blanco, con borde azul y dos tarjetas asomando detrás. */
+.naipe { position: relative; max-width: 580px; margin: 38px auto 26px; padding: 34px 26px 30px; border: 7px solid #62c4f7; border-radius: 34px; background: #fff; color: #1d1c3f; text-align: center; box-shadow: 8px -8px 0 -1px #ffdf4f, 17px -16px 0 -3px #8b5cf6, 0 26px 50px #0007; }
+.editorial-shell .naipe p { margin: 0; color: #1d1c3f; line-height: 1.25; }
+.editorial-shell .naipe .naipe-palabra { font-weight: 900; font-size: min(76px, calc(min(100vw - 110px, 500px) / var(--n, 8) * 1.45)); overflow-wrap: anywhere; }
+.editorial-shell .naipe .naipe-palabra:lang(ja), .editorial-shell .naipe .naipe-palabra:lang(zh) { font-size: min(92px, calc(min(100vw - 110px, 500px) / var(--n, 6) * 0.98)); word-break: keep-all; }
+.editorial-shell .naipe .naipe-lectura { margin-top: 10px; font-size: 20px; font-weight: 700; color: #67678f; }
+.naipe .voz { margin-top: 16px; background-color: #eef4ff; border-color: #cfdcff; }
+
+.juego { max-width: 640px; margin: 20px auto 10px; scroll-margin-top: 104px; }
+.juego-portada { display: grid; justify-items: center; gap: 20px; padding: 34px 22px; border: 1px solid var(--line); border-radius: 24px; background: #192037; }
+.juego-portada .button { margin-top: 0; min-width: 210px; }
+.juego-alto { display: flex; justify-content: space-between; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+.barra { height: 9px; margin-top: 10px; border-radius: 9px; background: #232c4b; overflow: hidden; }
+.barra i { display: block; height: 100%; width: 0; border-radius: 9px; background: linear-gradient(90deg, #3d9bff, #8b5cf6); transition: width .25s linear; }
+.opciones { display: grid; gap: 12px; }
+.opciones-tres { grid-template-columns: repeat(3, 1fr); }
+.opcion { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 10px 16px; border: 0; border-radius: 18px; background: #fff; color: #1d1c3f; font-size: 19px; font-weight: 800; line-height: 1.25; text-align: left; transition: transform .12s; }
+.opcion:hover:not(:disabled) { transform: translateY(-2px); }
+.opcion b { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 11px; color: #fff; background: #3d7bff; }
+.opcion:nth-child(2) b { background: #e88700; } .opcion:nth-child(3) b { background: #8e5bff; } .opcion:nth-child(4) b { background: #0d9c74; }
+.opciones-tres .opcion { justify-content: center; font-size: 23px; color: #fff; }
+.opcion-der { background: #2468e8; } .opcion-die { background: #d92f57; } .opcion-das { background: #14854f; }
+.opcion.resto { opacity: .35; }
+.opcion.bien { background: #14854f; color: #fff; } .opcion.bien b { background: #0b6a3d; }
+.opcion.mal { background: #ffdbe2; color: #9b1230; } .opcion.mal b { background: #d92f57; }
+/* der, die y das no cambian de color al responder: el color es la pista para recordarlos. */
+.opciones-tres .opcion.bien, .opciones-tres .opcion.mal { color: #fff; } .opciones-tres .opcion.bien { outline: 4px solid #fff; } .opciones-tres .opcion.mal { opacity: .6; text-decoration: line-through; text-decoration-thickness: 3px; }
+.opcion-der.bien, .opcion-der.mal { background: #2468e8; } .opcion-die.bien, .opcion-die.mal { background: #d92f57; } .opcion-das.bien, .opcion-das.mal { background: #14854f; }
+.editorial-shell .juego-aviso { min-height: 1.8em; margin: 16px 0 0; text-align: center; color: var(--text); }
+.juego-pie .button { display: flex; margin: 16px auto 0; min-width: 200px; scroll-margin-bottom: 20px; }
+.fallos { margin: 26px 0 0; padding: 20px 24px; border: 1px solid var(--line); border-radius: 20px; background: #192037; }
+.editorial-shell .fallos h3 { margin: 0 0 6px; }
+.editorial-shell .fallos li { margin: 4px 0; } .fallos b { color: var(--text); }
+.acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
+.acciones .button { margin-top: 0; }
+.acciones-izquierda { justify-content: flex-start; margin: 22px 0 8px; }
+.boton-claro { background: #232c4b; border-color: #46527a; }
+.boton-claro:hover { background: #2c3760; }
+.casillas, .fichas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.casilla { display: flex; align-items: center; gap: 9px; font-weight: 700; } .casilla input { width: 20px; height: 20px; accent-color: #3d7bff; }
+.ficha { min-height: 46px; padding: 8px 18px; border: 2px solid #46527a; border-radius: 16px; background: #232c4b; color: var(--text); font-weight: 800; }
+.ficha[aria-pressed="true"] { border-color: #62c4f7; background: #1f4a8f; }
+.editorial-shell .reto { font-size: 21px; font-weight: 800; color: var(--text); text-align: center; }
+
+.campo { display: grid; gap: 8px; max-width: 580px; margin: 26px auto 0; font-weight: 800; }
+.campo input { width: 100%; min-height: 60px; padding: 10px 20px; border: 2px solid #46527a; border-radius: 18px; background: #192037; color: var(--text); font: 800 22px Nunito, system-ui, sans-serif; }
+.campo input:focus { outline: 3px solid var(--accent); outline-offset: 2px; }
+.campo input::placeholder { color: #7f8bab; }
+.trozos { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0 !important; margin: 0; list-style: none; }
+.editorial-shell .trozos li { display: grid; justify-items: center; min-width: 54px; margin: 0; padding: 8px 10px; border-radius: 14px; background: #192037; line-height: 1.3; }
+.trozos b { font-size: 26px; color: var(--text); } .trozos small { font-size: 14px; }
+.enlace-nombre { border: 0; padding: 6px 0; background: none; color: var(--accent); font-weight: 800; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+
+.kana { width: 100%; border-spacing: 7px; margin: 10px 0 22px; table-layout: fixed; }
+.kana th { color: var(--muted); font-size: 15px; } .kana thead th:first-child { width: 34px; }
+.kana td { padding: 0; }
+.celda { display: grid; place-items: center; width: 100%; min-height: 78px; padding: 6px 2px; border: 1px solid var(--line); border-radius: 16px; background: #192037; color: var(--text); line-height: 1.2; }
+.celda:hover { border-color: var(--accent); }
+.celda b { font-size: clamp(25px, 6.4vw, 40px); font-weight: 700; } .celda small { font-size: 15px; font-weight: 700; color: var(--accent); }
+.sin-lectura .celda:not(.vista) small, .sin-lectura .tabla .lectura { visibility: hidden; }
+.kana-tres { max-width: 560px; }
+.letras { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; padding: 0 !important; margin: 26px 0 8px; list-style: none; }
+.editorial-shell .letras li { margin: 0; }
+.letras .celda b { white-space: nowrap; }
+
+.app { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 26px; margin: 56px 0 20px; padding: 28px; border: 1px solid #779aff76; border-radius: 28px; background: radial-gradient(circle at 100% 0, #4167ed44, transparent 55%), #1c2236; }
+.app img { width: 170px; }
+.app strong { display: block; font-size: 25px; line-height: 1.25; color: var(--text); }
+.editorial-shell .app p { margin: 8px 0 0; font-size: 16px; } .editorial-shell .app .button { margin-top: 18px; }
+.mas { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; padding: 0 !important; list-style: none; }
+.editorial-shell .mas li { margin: 0; }
+.editorial-shell .mas a { display: block; height: 100%; padding: 16px 18px; border: 1px solid var(--line); border-radius: 18px; background: #192037; color: var(--text); font-weight: 800; line-height: 1.35; text-decoration: none; }
+.mas a:hover { border-color: var(--accent) !important; }
+.mas small { display: block; margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.incrustar textarea { width: 100%; min-height: 92px; margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: #0a0d16; color: var(--muted); font: 13px ui-monospace, Menlo, monospace; }
+.editorial-shell summary { cursor: pointer; font-weight: 800; color: var(--text); padding: 6px 0; }
+.solo-papel { display: none; }
+
+.incrustada .header, .incrustada .footer, .incrustada .miga, .incrustada .eyebrow, .incrustada .fuera { display: none; }
+.incrustada .editorial-shell { padding: 14px 0; } .incrustada .editorial-shell > h1 { margin: 2px 0 12px; font-size: 21px; line-height: 1.25; letter-spacing: -.01em; text-align: center; } .incrustada .juego { scroll-margin-top: 10px; }
+
+@media (max-width: 540px) {
+  .tabla th, .tabla td { padding: 9px 7px; font-size: 16px; }
+  .app { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .naipe { padding: 28px 16px 24px; border-radius: 28px; }
+  .kana { border-spacing: 5px; } .kana th { font-size: 13px; } .kana thead th:first-child { width: 20px; } .celda { min-height: 66px; border-radius: 13px; }
+  .acciones .button { width: 100%; }
+  .acciones-izquierda { gap: 8px; } .acciones-izquierda .button { width: auto; flex: 1 1 calc(50% - 8px); padding-inline: 8px; font-size: 15px; }
+  .letras { grid-template-columns: repeat(5, 1fr); gap: 6px; } .letras .celda b { font-size: 21px; }
+}
+/* En el móvil cada palabra lleva la lectura (o el plural) debajo: así caben el significado y el botón sin desplazar la tabla. */
+@media screen and (max-width: 540px) {
+  .lista thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .lista, .lista tbody { display: block; }
+  .lista tr { display: grid; grid-template-columns: 1.2fr 1fr 42px; column-gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .lista td { padding: 0; border: 0; }
+  .lista td:first-child { grid-area: 1 / 1; align-self: end; }
+  .lista td:nth-child(2) { grid-area: 2 / 1; align-self: start; font-size: 15px; } .lista td:nth-child(3):not(:nth-last-child(2)) { grid-area: 3 / 1; font-size: 15px; }
+  .lista td:nth-last-child(2) { grid-area: 1 / 2 / span 3; } .tabla.lista td:last-child { grid-area: 1 / 3 / span 3; width: auto; }
+  .lista td[data-t]:not([data-t=""])::before { content: attr(data-t) ": "; font: 600 13px Nunito, system-ui, sans-serif; color: var(--muted); }
+  .reglas thead { display: none; } .reglas tr { display: grid; grid-template-columns: 50px 1fr; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .reglas td { grid-column: 2; padding: 0; border: 0; } .reglas td:first-child { grid-area: 1 / 1 / span 2; font-size: 20px; } .reglas .menor { font-size: 15px; }
+  .tabla-letras, .tabla-letras tbody { display: block; } .tabla-letras thead { display: none; }
+  .tabla-letras tr { display: grid; grid-template-columns: 66px 1fr 42px; column-gap: 14px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .tabla-letras td { grid-column: 2; padding: 0; border: 0; white-space: normal; } .tabla-letras td:nth-child(1) { grid-area: 1 / 1; } .tabla-letras td:nth-child(2) { grid-area: 2 / 1; } .tabla-letras td:nth-child(3) { display: none; }
+  .tabla-letras td:nth-child(4) { min-width: 0; align-self: end; } .tabla-letras td:nth-child(5) { align-self: start; font-size: 15px; } .tabla.tabla-letras td:last-child { grid-area: 1 / 3 / span 2; width: auto; }
+  .casos th, .casos td { padding: 9px 3px; font-size: 14px; } .casos th { font-size: 12px; } .casos .grande { font-size: 17px; }
+  .lista .grande:lang(ja), .lista .grande:lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { .opcion, .barra i { transition: none; } }
+
+@media print {
+  @page { size: A4; margin: 13mm; }
+  :root, body { background: #fff !important; color: #000 !important; color-scheme: light; }
+  .header, .footer, .miga, .eyebrow, .app, .mas, .juego, [data-test], .acciones, .voz, .no-papel, .incrustar, .skip-link { display: none !important; }
+  .editorial-shell { width: 100%; padding: 0 2px; }
+  .editorial-shell h1 { font-size: 24px; margin: 0 0 8px; } .editorial-shell h2 { font-size: 17px; margin: 12px 0 4px; }
+  .editorial-shell h1, .editorial-shell h2, .editorial-shell p, .editorial-shell li, .tabla td, .tabla th, .celda, .celda small, .kana th { color: #000 !important; }
+  .solo-papel { display: block; font-size: 12px !important; margin: 0 0 6px !important; } .editorial-shell h2, .editorial-shell h3 { break-after: avoid; }
+  .tabla th, .tabla td { padding: 4px 8px; font-size: 13px; border-color: #bbb; } .kana tr { break-inside: avoid; }
+  /* Safari parte las filas de una tabla entre dos hojas; una rejilla por fila, no. */
+  .tabla { margin: 4px 0 10px; } .tabla, .tabla thead, .tabla tbody { display: block; }
+  .tabla tr { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: center; break-inside: avoid; border-bottom: 1px solid #bbb; } .tabla th, .tabla td { border: 0; }
+  .reglas tr { grid-template-columns: 60px 1fr 1fr; } .tabla-letras tr { grid-template-columns: 80px 102px 82px 1fr 200px; } .tabla-letras td:nth-child(4) { min-width: 0; }
+  .tabla .lectura, .tabla .menor { color: #000; } .tabla small.lectura { font-size: 11px; } .tabla .cursiva { font-size: 19px; }
+  .kana { border-spacing: 3px; margin: 2px 0 8px; break-inside: avoid; } .celda { min-height: 45px; padding: 1px 2px; border-color: #999; border-radius: 8px; background: #fff; } .celda b { font-size: 22px; } .celda small { font-size: 11px; }
+  .hoja-vacia .celda b, .hoja-vacia .tabla .grande { visibility: hidden; }
+  .art-der, .art-die, .art-das { color: #000; } .letras { gap: 3px; margin: 26px 0 4px; }
+  .cuadernillo p { font-size: 13px; line-height: 1.5; padding-right: 104px; } .cuadernillo h2 { margin: 18px 0 0; font-size: 18px; } .cuadernillo h3 { margin: 8px 0 1px; font-size: 13px; color: #000; }
+  .bloque { break-inside: avoid; } main { position: relative; } .qr { position: absolute; top: 0; right: 0; width: 80px; height: 80px; margin: 0; }
+  .par { display: grid; column-gap: 26px; break-inside: avoid; font-size: 11.5px; line-height: 1.35; color: #000; } .par-2 { grid-template-columns: 1fr 1fr; }
+  .ep { display: grid; grid-template-columns: 1.15fr 1fr 1fr; column-gap: 8px; align-items: center; padding: 3px 0; border-bottom: 1px solid #ccc; } .ep b { font-size: 12px; }
+}
