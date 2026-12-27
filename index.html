@@ -1,808 +1,99 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0d101a" />
-    <title>RivalWord — Aprende palabras. Comparte la revancha.</title>
-    <meta
-      name="description"
-      content="Aprende idiomas con mundos, tarjetas y repasos inteligentes. Reta a tus amigos, juega duelos en directo y convierte tu vocabulario en tu mejor jugada con RivalWord."
-    />
-    <link rel="canonical" href="https://rivalword.online/" />
-    <meta name="apple-itunes-app" content="app-id=6815879332" />
-    <link rel="icon" href="/assets/app-icon.png?v=20260927" />
-    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20260927" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="RivalWord" />
-    <meta
-      property="og:title"
-      content="RivalWord — Aprende palabras. Comparte la revancha."
-    />
-    <meta
-      property="og:description"
-      content="Tu próxima palabra puede ser tu mejor jugada. Explora mundos, practica y reta a tus amigos."
-    />
-    <meta property="og:url" content="https://rivalword.online/" />
-    <meta
-      property="og:image"
-      content="https://rivalword.online/assets/compartir/app-es.jpg?v=20261015"
-    />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:image"
-      content="https://rivalword.online/assets/compartir/app-es.jpg?v=20261015"
-    />
-    <link rel="stylesheet" href="/assets/site.css?v=20261224" />
-    <script src="/assets/site.js?v=20260926" defer></script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "RivalWord", "url": "https://rivalword.online/", "description": "App para aprender vocabulario de español, inglés, alemán, francés y búlgaro con tarjetas, repaso espaciado y duelos con amigos.", "applicationCategory": "EducationalApplication", "operatingSystem": "iOS, iPadOS, watchOS", "softwareVersion": "1.4", "downloadUrl": "https://apps.apple.com/app/id6815879332", "installUrl": "https://apps.apple.com/app/id6815879332", "sameAs": ["https://apps.apple.com/app/id6815879332"], "image": "https://rivalword.online/assets/app-icon.png", "inLanguage": ["es", "en", "de", "fr", "bg"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "RivalWord", "url": "https://rivalword.online/", "email": "support@rivalword.online"}}</script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Saltar al contenido</a>
-    <header class="header">
-      <div class="container nav-row">
-        <a class="brand" href="#main" aria-label="RivalWord, inicio"
-          ><img
-            src="/assets/app-icon.png?v=20260927"
-            width="36"
-            height="36"
-            alt=""
-          />RivalWord<span class="brand-dot">.</span></a
-        >
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-controls="navigation"
-          aria-expanded="false"
-          aria-label="Abrir menú"
-          hidden
-        >
-          <span></span><span></span>
-        </button>
-        <nav id="navigation" aria-label="Principal">
-          <a href="#arena">La Arena</a><a href="#aprender">Swipe</a
-          ><a href="#mundos">Mundos</a><a href="#modos">Modos</a><a href="/herramientas/">Herramientas</a><a href="/blog/">Blog</a>
-        </nav>
-        <a class="button nav-cta" href="https://apps.apple.com/app/id6815879332"
-          >Descargar en App Store <span aria-hidden="true">↗</span></a
-        >
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>(function(){var m=/^\/(en|de|fr|bg|ja|zh)\/?$/.exec(location.pathname);if(m)location.replace({"en":"/en/learn-languages/","de":"/de/sprachen-lernen/","fr":"/fr/apprendre-une-langue/","bg":"/bg/nauchi-ezik/","ja":"/en/learn-languages/","zh":"/en/learn-languages/"}[m[1]]+location.search+location.hash)})()</script>
+  <title>RivalWord: app para aprender idiomas jugando con amigos</title>
+  <meta name="description" content="Aprende alemán, inglés, francés o búlgaro en 5 minutos al día: tarjetas, repaso justo antes del olvido y duelos con amigos. Gratis para iPhone y Apple Watch." />
+  <link rel="canonical" href="https://rivalword.online/" />
+  <link rel="alternate" hreflang="es" href="https://rivalword.online/" />
+  <link rel="alternate" hreflang="en" href="https://rivalword.online/en/learn-languages/" />
+  <link rel="alternate" hreflang="de" href="https://rivalword.online/de/sprachen-lernen/" />
+  <link rel="alternate" hreflang="fr" href="https://rivalword.online/fr/apprendre-une-langue/" />
+  <link rel="alternate" hreflang="bg" href="https://rivalword.online/bg/nauchi-ezik/" />
+  <link rel="alternate" hreflang="x-default" href="https://rivalword.online/en/learn-languages/" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/app-icon.png?v=20261226" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261226" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12132f" />
+  <meta name="apple-itunes-app" content="app-id=6815879332" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="RivalWord" />
+  <meta property="og:title" content="RivalWord: app para aprender idiomas jugando con amigos" />
+  <meta property="og:description" content="Aprende alemán, inglés, francés o búlgaro en 5 minutos al día: tarjetas, repaso justo antes del olvido y duelos con amigos. Gratis para iPhone y Apple Watch." />
+  <meta property="og:url" content="https://rivalword.online/" />
+  <meta property="og:image" content="https://rivalword.online/assets/compartir/app-es.jpg?v=20261226" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="/assets/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/site.css?v=20261226" />
+  <link rel="stylesheet" href="/assets/portada.css?v=20261226" />
+  <script defer src="/assets/site.js?v=20261226"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://rivalword.online/#rivalword", "name": "RivalWord", "url": "https://rivalword.online/", "logo": "https://rivalword.online/assets/prensa/icono-1024.png", "sameAs": ["https://apps.apple.com/app/id6815879332"]}, {"@type": "WebSite", "@id": "https://rivalword.online/#web", "url": "https://rivalword.online/", "name": "RivalWord", "inLanguage": "es", "publisher": {"@id": "https://rivalword.online/#rivalword"}}, {"@type": "MobileApplication", "name": "RivalWord", "description": "Aprende alemán, inglés, francés o búlgaro en 5 minutos al día: tarjetas, repaso justo antes del olvido y duelos con amigos. Gratis para iPhone y Apple Watch.", "url": "https://rivalword.online/", "downloadUrl": "https://apps.apple.com/app/id6815879332", "operatingSystem": "iOS 17.0", "applicationCategory": "EducationalApplication", "softwareVersion": "1.5", "inLanguage": ["es", "en", "de", "fr", "bg", "ja", "zh"], "image": "https://rivalword.online/assets/prensa/icono-1024.png", "screenshot": ["https://rivalword.online/assets/capturas/es/inicio.jpg", "https://rivalword.online/assets/capturas/es/mapa.jpg", "https://rivalword.online/assets/capturas/es/tarjeta.jpg", "https://rivalword.online/assets/capturas/es/practica.jpg", "https://rivalword.online/assets/capturas/es/examen.jpg"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": "https://rivalword.online/#rivalword"}}, {"@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Cuánto cuesta RivalWord?", "acceptedAnswer": {"@type": "Answer", "text": "Descargarla y jugar es gratis: tienes los dos primeros mundos de cada curso, los duelos y la liga. Pro abre todo lo demás por 3,99 € al mes o 24,99 € al año."}}, {"@type": "Question", "name": "¿Puedo empezar desde cero?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Y si ya sabes algo, al entrar haces una prueba de cinco tarjetas y empiezas más adelante según lo que aciertes."}}, {"@type": "Question", "name": "¿Hace falta crear una cuenta?", "acceptedAnswer": {"@type": "Answer", "text": "No para estudiar. Solo para añadir amigos y jugar la liga, y entonces entras con tu cuenta de Apple."}}, {"@type": "Question", "name": "¿Tiene anuncios?", "acceptedAnswer": {"@type": "Answer", "text": "Ninguno que salte solo. En la versión gratis puedes ver un vídeo a cambio de un premio, y siempre lo decides tú. Con Pro no hay vídeos."}}, {"@type": "Question", "name": "¿Está en Android?", "acceptedAnswer": {"@type": "Answer", "text": "Todavía no. RivalWord es para iPhone y iPad con iOS 17 o posterior, y para Apple Watch con watchOS 10 o posterior. En Android puedes usar las herramientas gratis de esta web."}}, {"@type": "Question", "name": "¿Pierdo mi progreso si cambio de iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "No. La app guarda una copia en tu iCloud y te ofrece recuperarla al instalarla en el iPhone nuevo."}}]}]}</script>
+</head>
+<body class="portada">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <p class="tambien" id="tambien" hidden><a href="/"></a></p><script>(function(d){var k=(navigator.language||"").slice(0,2).toLowerCase(),p=document.getElementById("tambien");if(!d[k])return;p.firstChild.textContent=d[k][0];p.firstChild.href=d[k][1];p.firstChild.lang=k;p.hidden=false})({"en":["This page is also in English","/en/learn-languages/"],"de":["Diese Seite gibt es auch auf Deutsch","/de/sprachen-lernen/"],"fr":["Cette page existe aussi en français","/fr/apprendre-une-langue/"],"bg":["Тази страница я има и на български","/bg/nauchi-ezik/"]})</script>
+  <header class="header"><div class="container"><a class="brand" href="/"><img src="/assets/icono-marca.jpg?v=20261226" alt="" width="40" height="40" /><span>RivalWord</span></a><nav class="menu" id="menu" popover aria-label="Principal"><a href="#como">Cómo funciona</a><a href="#idiomas">Idiomas</a><a href="#amigos">Con amigos</a><a href="#pro">Pro</a><a href="/herramientas/">Herramientas</a><a href="/blog/">Blog</a><details class="idioma"><summary aria-label="Cambiar de idioma: Español">Español</summary><div><a href="/" hreflang="es" lang="es" aria-current="true">Español</a><a href="/en/learn-languages/" hreflang="en" lang="en">English</a><a href="/de/sprachen-lernen/" hreflang="de" lang="de">Deutsch</a><a href="/fr/apprendre-une-langue/" hreflang="fr" lang="fr">Français</a><a href="/bg/nauchi-ezik/" hreflang="bg" lang="bg">Български</a></div></details></nav><a class="button button-small nav-cta" href="https://apps.apple.com/app/id6815879332?pt=129507713&amp;ct=web-portada&amp;mt=8">Descargar</a><button class="menu-toggle" type="button" popovertarget="menu" aria-label="Abrir menú"><span></span></button></div></header>
+  <main id="main">
+    <section class="heroe"><div class="container">
+      <div class="heroe-texto">
+        <h1>Aprende idiomas jugando, en 5 minutos al día</h1>
+        <p class="entrada">Desliza tarjetas, supera el examen de cada tema y reta a tus amigos a duelos de palabras. Alemán, inglés, francés y búlgaro, explicados en español.</p>
+        <div class="heroe-botones"><a class="button hero-store amarillo" href="https://apps.apple.com/app/id6815879332?pt=129507713&amp;ct=web-portada&amp;mt=8">Descargar gratis</a><a class="enlace-claro" href="#prueba">Pruébalo aquí mismo</a></div>
+        <p class="heroe-nota">Para iPhone, iPad y Apple Watch</p>
+        <p class="solo-android" hidden>RivalWord todavía no está en Android. Mientras tanto, puedes <a href="/duelo/">jugar un duelo en la web</a> o usar las <a href="/herramientas/">herramientas gratis</a>.</p>
+        <div class="qr"><img src="/assets/qr-descarga.svg?v=20261226" alt="" width="96" height="96" /><p><strong>Apunta con la cámara de tu iPhone</strong><br />Al terminar tu primera lección tienes 7 días de Pro de regalo, sin tarjeta.</p></div>
+        <p class="regalo">Al terminar tu primera lección tienes 7 días de Pro de regalo, sin tarjeta.</p>
       </div>
-    </header>
-    <main id="main">
-      <section class="hero container" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <a class="eyebrow hero-badge" href="#arena"
-            ><span class="status-dot"></span> CONOCE LA NUEVA ARENA
-            <span aria-hidden="true">↗</span></a
-          >
-          <h1 id="hero-title">
-            Aprende palabras.<br />Comparte la <em>revancha.</em>
-          </h1>
-          <p class="lead">
-            Ese «una más» que sienta bien. Aprende un idioma, pon a prueba lo
-            que sabes y reta a tus amigos. Cada partida empieza con algo que has
-            aprendido.
-          </p>
-          <div class="actions">
-            <a class="button hero-store" href="https://apps.apple.com/app/id6815879332"
-              >Descargar gratis en App Store <span aria-hidden="true">↗</span></a
-            ><a class="text-link" href="#demo"
-              >Prueba la Arena <span aria-hidden="true">↓</span></a
-            >
-          </div>
-          <p class="availability-note">Para iPhone, iPad y Apple Watch. Ya disponible en la App Store de España, de toda la Unión Europea y de más de 170 países.</p>
-          <div class="hero-notes">
-            <span>5 minutos al día</span><span>5 idiomas</span
-            ><span>iPhone, iPad y Apple Watch</span>
-          </div>
-        </div>
-        <div
-          class="hero-art"
-          aria-label="Vista ilustrativa de una batalla de vocabulario"
-        >
-          <div class="orbit orbit-one" aria-hidden="true"></div>
-          <div class="orbit orbit-two" aria-hidden="true"></div>
-          <span class="art-star star-one" aria-hidden="true">✳</span
-          ><span class="art-star star-two" aria-hidden="true">✦</span>
-          <div class="floating-tag">
-            <span class="status-dot"></span> Tu vocabulario entra en juego
-          </div>
-          <div class="arena-phone">
-            <div class="phone-top">
-              <span>9:41</span><span class="phone-island"></span
-              ><span aria-hidden="true">▰</span>
-            </div>
-            <div class="phone-heading">
-              <span class="eyebrow">RIVALWORD</span
-              ><span class="pill">ARENA</span>
-            </div>
-            <div class="duel-title">Vamos a por<br />la siguiente.</div>
-            <div class="versus">
-              <div><span class="avatar avatar-lime">TÚ</span><b>Tú</b></div>
-              <span class="vs">VS</span>
-              <div><span class="avatar avatar-peach">A</span><b>Álex</b></div>
-            </div>
-            <div class="score">
-              <span>320</span><span class="score-track"><i></i></span
-              ><span>280</span>
-            </div>
-            <div class="phone-question">
-              <span class="eyebrow">¿QUÉ SIGNIFICA?</span
-              ><strong lang="de">Freund</strong>
-              <div class="mini-options">
-                <span>Viaje</span
-                ><span class="correct"
-                  >Amigo <span aria-hidden="true">✓</span></span
-                >
-              </div>
-            </div>
-            <div class="phone-bottom">
-              <span>Aprendes. Juegas. Repites.</span
-              ><span aria-hidden="true">↗</span>
-            </div>
-          </div>
-          <div class="sticker">
-            <span aria-hidden="true">✦</span>
-            <div>
-              ¿La revancha?<small>Esta vez, con más vocabulario.</small>
-            </div>
-          </div>
-          <img
-            class="hero-mascot"
-            src="/assets/flashy-sport.png"
-            alt="Flashy, la mascota de RivalWord, entrenando"
-            width="356"
-            height="425"
-            fetchpriority="high"
-          />
-          <span class="art-caption"
-            >Vista ilustrativa · el duelo se juega en la app</span
-          >
-        </div>
-      </section>
-      <div class="language-ribbon">
-        <div class="container">
-          <span>UN MUNDO DE PALABRAS</span
-          ><span>Hallo <small>Alemán</small></span
-          ><span>Hello <small>Inglés</small></span
-          ><span>Bonjour <small>Francés</small></span
-          ><span>Здравей <small>Búlgaro</small></span
-          ><span>Hola <small>Español</small></span>
-        </div>
-      </div>
-
-      <section id="aprender" class="section container learn-layout">
-        <div class="learning-copy">
-          <span class="eyebrow"
-            >01 / PRIMERO LO APRENDES. LUEGO LO JUEGAS.</span
-          >
-          <h2>Palabras que<br /><em>se quedan contigo.</em></h2>
-          <p class="lead">
-            Desliza a la derecha si ya la sabes; a la izquierda si necesitas
-            practicarla. La tarjeta sigue tu gesto, como en la app. Pruébalo
-            aquí.
-          </p>
-          <div
-            class="language-buttons"
-            role="group"
-            aria-label="Idioma de la tarjeta"
-          >
-            <button type="button" data-language="de" aria-pressed="true">
-              Alemán</button
-            ><button type="button" data-language="en" aria-pressed="false">
-              Inglés</button
-            ><button type="button" data-language="fr" aria-pressed="false">
-              Francés</button
-            ><button type="button" data-language="bg" aria-pressed="false">
-              Búlgaro</button
-            ><button type="button" data-language="es" aria-pressed="false">
-              Español
-            </button>
-          </div>
-          <ol class="learning-steps">
-            <li>
-              <span>01</span>
-              <div>
-                <h3>Descubre y escucha</h3>
-                <p>
-                  Vocabulario y frases útiles, con pronunciación para entrenar
-                  el oído.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span>02</span>
-              <div>
-                <h3>Decide cuánto sabes</h3>
-                <p>
-                  Marca lo que recuerdas y lo que necesitas practicar. Cada
-                  respuesta orienta tus repasos.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span>03</span>
-              <div>
-                <h3>Vuelve a lo que más cuesta</h3>
-                <p>
-                  La repetición espaciada organiza cuándo repasar. Tus errores
-                  también te ayudan a avanzar.
-                </p>
-              </div>
-            </li>
-          </ol>
-        </div>
-        <div class="flash-stage">
-          <span class="eyebrow">UN GESTO. UNA PALABRA MÁS.</span>
-          <p class="swipe-instruction" id="swipe-help">
-            Arrastra con el ratón o desliza con el dedo.
-          </p>
-          <div class="swipe-viewport">
-            <div class="flash-stack">
-              <div
-                class="flashcard"
-                tabindex="0"
-                role="group"
-                aria-label="Tarjeta de vocabulario. Usa las flechas para valorar."
-                aria-describedby="swipe-help"
-                data-state="idle"
-              >
-                <div class="flash-top">
-                  <span class="flash-new">Nueva</span
-                  ><span id="flash-language">ALEMÁN</span>
-                </div>
-                <span class="swipe-stamp" aria-hidden="true"></span>
-                <span class="flash-hello" aria-hidden="true">✦</span>
-                <strong id="flash-word" lang="de">Hallo</strong>
-                <span id="flash-translation" aria-live="polite"
-                  >¿Ya sabes qué significa?</span
-                >
-                <button class="flash-reveal" type="button">
-                  Mostrar traducción <span aria-hidden="true">↗</span>
-                </button>
-                <span class="swipe-hand" aria-hidden="true">☝</span>
-              </div>
-            </div>
-          </div>
-          <div
-            class="flash-actions"
-            role="group"
-            aria-label="Valora la tarjeta"
-          >
-            <button type="button" data-rating="again" aria-label="No aprendida">
-              <span aria-hidden="true">←</span>No aprendida
-            </button>
-            <button type="button" data-rating="known" aria-label="Aprendida">
-              <span aria-hidden="true">→</span>Aprendida
-            </button>
-            <button type="button" data-rating="hard" aria-label="Difícil">
-              <span aria-hidden="true">↑</span>Difícil
-            </button>
-            <button
-              type="button"
-              data-rating="very-hard"
-              aria-label="Muy difícil"
-            >
-              <span aria-hidden="true">↓</span>Muy difícil
-            </button>
-          </div>
-          <p id="flash-status" role="status">
-            ← No aprendida · Aprendida →<br />También puedes usar las flechas
-            del teclado.
-          </p>
-          <button class="swipe-tutorial" type="button">Ver el gesto</button>
-          <small>Demostración · no guarda tu progreso en la app</small>
-        </div>
-      </section>
-
-      <section id="arena" class="section container">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">02 / APRENDER TIENE UN LADO SOCIAL</span>
-            <h2>Mejor con amigos.<br /><em>Más divertido con rivales.</em></h2>
-          </div>
-          <p>
-            Una palabra que ayer no sabías puede darte hoy la victoria.
-            Encuentra tu forma de jugar, cerca o a distancia.
-          </p>
-        </div>
-        <div class="social-layout">
-          <div
-            class="social-selector"
-            role="group"
-            aria-label="Explora las funciones sociales"
-          >
-            <button
-              type="button"
-              class="social-choice"
-              data-social="live"
-              aria-pressed="true"
-              aria-controls="social-panel"
-            >
-              <span class="choice-icon" aria-hidden="true">↯</span
-              ><span
-                ><b>Duelos en directo</b
-                ><small>El mismo momento. La misma emoción.</small></span
-              ><span aria-hidden="true">↗</span>
-            </button>
-            <button
-              type="button"
-              class="social-choice"
-              data-social="challenge"
-              aria-pressed="false"
-              aria-controls="social-panel"
-              aria-label="Retos por enlace"
-            >
-              <span class="choice-icon" aria-hidden="true">↗</span
-              ><span
-                ><b>Retos por enlace</b
-                ><small>Tú juegas ahora. Tu amigo, después.</small></span
-              ><span aria-hidden="true">↗</span>
-            </button>
-            <button
-              type="button"
-              class="social-choice"
-              data-social="local"
-              aria-pressed="false"
-              aria-controls="social-panel"
-              aria-label="Cara a cara"
-            >
-              <span class="choice-icon" aria-hidden="true">⇄</span
-              ><span
-                ><b>Cara a cara</b><small>Dos personas. Un iPhone.</small></span
-              ><span aria-hidden="true">↗</span>
-            </button>
-            <button
-              type="button"
-              class="social-choice"
-              data-social="friends"
-              aria-pressed="false"
-              aria-controls="social-panel"
-              aria-label="Amigos"
-            >
-              <span class="choice-icon" aria-hidden="true">☺</span
-              ><span
-                ><b>Amigos</b><small>Tu gente, a una invitación.</small></span
-              ><span aria-hidden="true">↗</span>
-            </button>
-          </div>
-          <div
-            class="social-panel"
-            id="social-panel"
-            aria-live="polite"
-            aria-atomic="true"
-          >
-            <div class="panel-top">
-              <span class="pill" id="social-kicker">EN DIRECTO</span
-              ><span class="panel-number" id="social-number">01 / 04</span>
-            </div>
-            <div class="social-visual" aria-hidden="true">
-              <span class="avatar" id="social-symbol">↯</span
-              ><span class="dotted-line"></span
-              ><span class="avatar avatar-peach">TÚ</span>
-            </div>
-            <h3 id="social-title">¿Listo para un duelo?</h3>
-            <p id="social-description">
-              Invita a un amigo y jugad en directo con palabras que los dos
-              habéis practicado. Responde, sigue el marcador y descubre quién se
-              lleva la partida.
-            </p>
-            <div class="panel-note" id="social-note">
-              Necesitáis conexión, el mismo idioma de aprendizaje y vocabulario
-              en común.
-            </div>
-            <a class="text-link" href="#demo"
-              >Prueba la dinámica aquí <span aria-hidden="true">↗</span></a
-            >
-          </div>
-        </div>
-        <noscript
-          ><div class="noscript-social">
-            <p>
-              <strong>Retos por enlace:</strong> termina tu partida y comparte
-              el reto para que tu amigo juegue a su ritmo.
-            </p>
-            <p>
-              <strong>Cara a cara:</strong> jugad dos personas en el mismo
-              iPhone.
-            </p>
-            <p>
-              <strong>Amigos:</strong> comparte tu código, envía solicitudes y
-              acepta invitaciones.
-            </p>
-          </div></noscript
-        >
-        <div class="social-extras">
-          <article>
-            <span aria-hidden="true">♜</span>
-            <div>
-              <h3>Tu entrenamiento también cuenta</h3>
-              <p>
-                Practica contra bots y gana coronas. El nivel del rival se
-                ajusta a tu avance en la Arena.
-              </p>
-            </div>
-          </article>
-          <article>
-            <span aria-hidden="true">↗</span>
-            <div>
-              <h3>Una semana, un nuevo objetivo</h3>
-              <p>
-                Sigue la Liga y el ranking, desbloquea trofeos y comparte tus
-                logros. Los rivales simulados se identifican como bots.
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="demo" class="demo-section">
-        <div class="container demo-layout">
-          <div>
-            <span class="eyebrow">MENOS EXPLICAR. MÁS JUGAR.</span>
-            <h2>Tu primera<br />mini<span class="accent">victoria.</span></h2>
-            <p class="lead">
-              Tres palabras en alemán. Una pequeña muestra de lo que pasa cuando
-              aprender se convierte en jugar.
-            </p>
-            <p class="demo-disclaimer">
-              Demo local en el navegador. Sin cuenta, sin rival conectado y sin
-              guardar progreso en la app.
-            </p>
-            <div class="demo-decoration" aria-hidden="true">
-              ✳ <span>Tu siguiente palabra<br />empieza aquí.</span>
-            </div>
-          </div>
-          <div class="quiz" id="quiz" aria-label="Demo de vocabulario">
-            <div class="quiz-top">
-              <span class="eyebrow">TU PRIMERA PARTIDA</span
-              ><span class="pill">DEMO</span>
-            </div>
-            <div id="quiz-content">
-              <span class="quiz-icon" aria-hidden="true">↯</span>
-              <h3>¿Aceptas el reto?</h3>
-              <p>
-                Elige el significado de cada palabra.<br />Sin reloj. Tú marcas
-                el ritmo.
-              </p>
-              <button class="button" type="button" id="quiz-start">
-                Empezar demo <span aria-hidden="true">→</span>
-              </button>
-            </div>
-            <noscript
-              ><p>
-                Activa JavaScript para jugar la demo interactiva.
-              </p></noscript
-            >
-          </div>
-        </div>
-      </section>
-
-      <section id="mundos" class="worlds-section section">
-        <div class="container">
-          <div class="section-heading">
-            <div>
-              <span class="eyebrow">03 / UN IDIOMA. MUCHOS DESTINOS.</span>
-              <h2>Cada mundo,<br /><em>una nueva aventura.</em></h2>
-            </div>
-            <p>
-              Avanza por mundos y capítulos: desde tus primeras palabras hasta
-              las conversaciones de tu día a día.
-            </p>
-          </div>
-          <div class="world-grid">
-            <article class="world-card world-first">
-              <img
-                src="/assets/world-first.jpg"
-                width="640"
-                height="480"
-                alt="Paisaje ilustrado del mundo Primeros Pasos"
-                loading="lazy"
-              />
-              <div>
-                <span class="eyebrow">EL PRINCIPIO DE TODO</span>
-                <h3>Primeros Pasos</h3>
-                <p>Saludos, números y primeras conversaciones.</p>
-              </div>
-              <span class="world-index">01</span>
-            </article>
-            <article class="world-card world-city">
-              <img
-                src="/assets/world-city.jpg"
-                width="640"
-                height="480"
-                alt="Calles ilustradas del mundo La Ciudad"
-                loading="lazy"
-              />
-              <div>
-                <span class="eyebrow">SAL AHÍ FUERA</span>
-                <h3>La Ciudad</h3>
-                <p>Pide en una cafetería. Encuentra tu camino.</p>
-              </div>
-              <span class="world-index">03</span>
-            </article>
-          </div>
-          <div class="world-route">
-            <span>01 · Primeros Pasos</span><span>02 · El Hogar</span
-            ><span>03 · La Ciudad</span><span>04 · Mundo Natural</span
-            ><span>05 · Vida Profesional</span>
-          </div>
-          <div class="packs">
-            <span class="eyebrow">PARA LO QUE TE MUEVE</span>
-            <p>
-              Amplía tu vocabulario con packs de
-              <strong
-                >viaje, trabajo, salud, logística, hostelería y oficios.</strong
-              >
-              Consulta su acceso en la app.
-            </p>
-            <span aria-hidden="true">↗</span>
-          </div>
-        </div>
-      </section>
-
-      <section id="modos" class="section container">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">04 / CAMBIA DE MODO. SIGUE AVANZANDO.</span>
-            <h2>Hoy, <em>¿cómo te apetece?</em></h2>
-          </div>
-          <p>
-            Una sesión tranquila o un reto más intenso. Practica lo que
-            necesitas, de la forma que te motive.
-          </p>
-        </div>
-        <div class="mode-grid">
-          <article>
-            <span class="mode-icon" aria-hidden="true">▤</span>
-            <h3>Tarjetas y repaso</h3>
-            <p>
-              Reconoce palabras y refuerza las que más se resisten con
-              repetición espaciada.
-            </p>
-            <span class="mode-tag">A TU RITMO</span>
-          </article>
-          <article>
-            <span class="mode-icon" aria-hidden="true">♫</span>
-            <h3>Escucha y responde</h3>
-            <p>
-              Entrena la comprensión auditiva y conecta los sonidos con su
-              significado.
-            </p>
-            <span class="mode-tag">AFINA EL OÍDO</span>
-          </article>
-          <article>
-            <span class="mode-icon" aria-hidden="true">aA</span>
-            <h3>Artículos y frases</h3>
-            <p>
-              Practica los artículos y ordena palabras en el Constructor de
-              frases.
-            </p>
-            <span class="mode-tag">DALE SENTIDO</span>
-          </article>
-          <article>
-            <span class="mode-icon" aria-hidden="true">↯</span>
-            <h3>Supervivencia y Maratón</h3>
-            <p>
-              Pon a prueba tu constancia, supera rondas y descubre hasta dónde
-              puedes llegar.
-            </p>
-            <span class="mode-tag">SUPÉRATE</span>
-          </article>
-          <article>
-            <span class="mode-icon" aria-hidden="true">⇄</span>
-            <h3>Contrarios</h3>
-            <p>
-              Relaciona palabras con sus opuestos y amplía tu vocabulario
-              jugando.
-            </p>
-            <span class="mode-tag">CONECTA IDEAS</span>
-          </article>
-          <article>
-            <span class="mode-icon" aria-hidden="true">◎</span>
-            <h3>Desafíos y práctica mixta</h3>
-            <p>
-              Combina ejercicios, repasa tus errores y comprueba lo que ya has
-              aprendido.
-            </p>
-            <span class="mode-tag">PONTE A PRUEBA</span>
-          </article>
-        </div>
-        <div class="habit-banner">
-          <img
-            src="/assets/flashy-study.png"
-            alt="Flashy con un libro"
-            width="333"
-            height="415"
-            loading="lazy"
-          />
-          <div>
-            <span class="eyebrow">CADA PEQUEÑO PASO CUENTA</span>
-            <h3>Haz hueco a tu nueva racha.</h3>
-            <p>
-              Metas diarias, misiones, XP, logros y estadísticas para ver tu
-              constancia. Personaliza tu perfil y celebra tus avances.
-            </p>
-          </div>
-          <span class="habit-mark" aria-hidden="true"
-            >+1<br /><small>DÍA</small></span
-          >
-        </div>
-      </section>
-
-      <section class="pro-section container" id="pro">
-        <div>
-          <span class="eyebrow">RIVALWORD PRO</span>
-          <h2>Más espacio<br />para <em>seguir aprendiendo.</em></h2>
-          <p>
-            Al terminar tu primera lección tienes 7 días de Pro de regalo, sin
-            tarjeta. Después, si quieres seguir: 3,99 € al mes o 24,99 € al año.
-          </p>
-          <a class="text-link" href="#faq"
-            >Resuelve tus dudas <span aria-hidden="true">↗</span></a
-          >
-        </div>
-        <ul>
-          <li><span aria-hidden="true">✓</span> Todos los mundos del curso</li>
-          <li><span aria-hidden="true">✓</span> Sin anuncios y corazones ilimitados</li>
-          <li>
-            <span aria-hidden="true">✓</span> Habla con Flashy y ejemplos con IA sin límite
-          </li>
-          <li>
-            <span aria-hidden="true">✓</span> Mensual, 3,99 € · Anual, 24,99 €
-          </li>
-        </ul>
-        <p class="pro-note">
-          Precios de la App Store de España; en otros países pueden variar. Las
-          ofertas y las condiciones vigentes se muestran antes de comprar en la app.
-        </p>
-      </section>
-
-      <section id="faq" class="section container faq-layout">
-        <div>
-          <span class="eyebrow">ANTES DE TU SIGUIENTE PARTIDA</span>
-          <h2>Buenas<br /><em>preguntas.</em></h2>
-        </div>
-        <div class="faq-list">
-          <details>
-            <summary>
-              ¿Puedo jugar desde el PC o el móvil?<span aria-hidden="true"
-                >+</span
-              >
-            </summary>
-            <p>
-              Esta web y sus demos funcionan en navegadores de ordenador, tablet
-              y móvil. La experiencia completa de RivalWord está diseñada para
-              iPhone con iOS 17 o posterior. La web no sincroniza el progreso ni
-              ofrece los duelos de la app.
-            </p>
-          </details>
-          <details>
-            <summary>
-              ¿Qué idiomas puedo aprender?<span aria-hidden="true">+</span>
-            </summary>
-            <p>
-              Alemán, inglés, francés, búlgaro y español. En la app eliges tu
-              idioma de origen y el idioma que quieres aprender. Para búlgaro
-              también puedes practicar el alfabeto.
-            </p>
-          </details>
-          <details>
-            <summary>
-              ¿Cómo funcionan los duelos con amigos?<span aria-hidden="true"
-                >+</span
-              >
-            </summary>
-            <p>
-              Añade a tu amigo con su código. Para un duelo en directo
-              necesitáis conexión, aprender el mismo idioma y tener palabras
-              practicadas en común. También puedes enviar un reto por enlace
-              para jugar en momentos distintos, o elegir Cara a cara y compartir
-              un iPhone.
-            </p>
-          </details>
-          <details>
-            <summary>
-              ¿Puedo practicar por mi cuenta?<span aria-hidden="true">+</span>
-            </summary>
-            <p>
-              Sí. Puedes aprender con tarjetas, recorrer mundos, repasar y
-              entrenar en la Arena contra bots. La app identifica a los rivales
-              simulados con la etiqueta BOT.
-            </p>
-          </details>
-          <details>
-            <summary>
-              ¿Qué incluye Pro?<span aria-hidden="true">+</span>
-            </summary>
-            <p>
-              Pro abre todos los mundos, elimina los anuncios y añade ventajas
-              como una recuperación de vidas más rápida. Consulta los planes y
-              los detalles de acceso a modos y packs en la app antes de comprar.
-            </p>
-          </details>
-          <details>
-            <summary>
-              ¿Dónde se guarda mi progreso?<span aria-hidden="true">+</span>
-            </summary>
-            <p>
-              El progreso de aprendizaje se guarda en tu dispositivo. Las
-              funciones de amigos y duelos utilizan datos sociales para conectar
-              a los jugadores y encontrar vocabulario en común. Puedes consultar
-              el detalle en la <a href="/privacy/">política de privacidad</a>.
-            </p>
-          </details>
-        </div>
-      </section>
-      <section id="herramientas" class="section container editorial-promo" aria-labelledby="herramientas-title">
-        <div>
-          <span class="eyebrow">GRATIS Y SIN INSTALAR NADA</span>
-          <h2 id="herramientas-title">Pruébalo aquí mismo.<br /><em>En un minuto.</em></h2>
-          <p>Escribe <a href="/tu-nombre-en-japones/">tu nombre en japonés</a> o <a href="/tu-nombre-en-bulgaro/">en búlgaro</a>, acierta <a href="/der-die-das/">der, die o das</a>, imprime la <a href="/hiragana/">tabla de hiragana</a> o repasa <a href="/vocabulario/">vocabulario por temas</a>.</p>
-          <a class="text-link" href="/herramientas/">Ver todas las herramientas <span aria-hidden="true">↗</span></a>
-        </div>
-        <a class="editorial-card" href="/duelo/">
-          <span class="eyebrow">DUELO DE PALABRAS · 60 SEGUNDOS</span>
-          <h3>¿Cuántas aciertas en un minuto? Reta a alguien con un enlace</h3>
-          <span>Jugar ahora ↗</span>
-        </a>
-      </section>
-      <section id="blog" class="section container editorial-promo" aria-labelledby="blog-title">
-        <div>
-          <span class="eyebrow">IDEAS PARA SEGUIR APRENDIENDO</span>
-          <h2 id="blog-title">Un consejo útil.<br /><em>Una palabra más.</em></h2>
-          <p>Guías breves para practicar idiomas con intención, recordar vocabulario y llevarlo a tus conversaciones.</p>
-          <a class="text-link" href="/blog/">Explorar el blog <span aria-hidden="true">↗</span></a>
-        </div>
-        <a class="editorial-card" href="/blog/como-recordar-vocabulario/">
-          <span class="eyebrow">GUÍA DE VOCABULARIO · 5 MIN</span>
-          <h3>Cómo recordar vocabulario: una rutina de 10 minutos</h3>
-          <span>Leer la guía ↗</span>
-        </a>
-      </section>
-      <section id="prensa" class="section container newsletter-section" aria-labelledby="prensa-title">
-        <div class="newsletter-card">
-          <span class="eyebrow">PRENSA Y CREADORES</span>
-          <h2 id="prensa-title">¿Escribes sobre apps<br />o <em>sobre idiomas?</em></h2>
-          <p>Icono, capturas, cifras comprobables y una persona que responde al correo. Todo el material está en la página de prensa.</p>
-          <a class="text-link" href="/prensa/">Ver el material de prensa <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
-      <section id="disponibilidad" class="closing container">
-        <span class="eyebrow">TU PRÓXIMA PALABRA TE ESPERA</span>
-        <h2>Aprende algo nuevo.<br /><em>Y luego, reta a alguien.</em></h2>
-        <div class="actions">
-          <a class="button" href="https://apps.apple.com/app/id6815879332"
-            >Descárgala gratis en App Store <span aria-hidden="true">↗</span></a
-          ><a class="text-link" href="/support/"
-            >Contacta con RivalWord <span aria-hidden="true">↗</span></a
-          >
-        </div>
-        <p>
-          App gratuita para iPhone · Ya disponible en España, en toda la Unión
-          Europea y en más de 170 países.
-        </p>
-      </section>
-    </main>
-    <footer class="footer">
-      <div class="container">
-        <a class="brand" href="#main"
-          ><img
-            src="/assets/app-icon.png?v=20260927"
-            alt=""
-            width="32"
-            height="32"
-          />RivalWord<span class="brand-dot">.</span></a
-        >
-        <p>Un poco de vocabulario.<br />Muchas ganas de otra partida.</p>
-        <nav aria-label="Legal y ayuda">
-          <a href="/privacy/">Privacidad</a><a href="/terms/">Términos</a
-          ><a href="/cookies/">Cookies</a><a href="/herramientas/">Herramientas</a><a href="/blog/">Blog</a><a href="/prensa/">Prensa</a><a href="/support/">Soporte</a>
-        </nav>
-        <small>© <span id="year">2026</span> RivalWord</small>
-      </div>
-    </footer>
-  </body>
+      <div class="heroe-dibujo"><span class="mazo" aria-hidden="true"><i></i><i></i><i></i></span><span class="telefono"><picture><source type="image/avif" srcset="/assets/capturas/es/inicio.avif?v=20261226" /><img src="/assets/capturas/es/inicio.jpg?v=20261226" alt="Inicio de RivalWord en un curso de alemán, con Flashy, la racha y la meta del día" width="560" height="1218" fetchpriority="high" decoding="async" /></picture></span><picture class="heroe-flashy"><source type="image/avif" srcset="/assets/flashy/celebrando.avif?v=20261226" /><img src="/assets/flashy/celebrando.png?v=20261226" alt="" width="460" height="460" decoding="async" /></picture></div>
+    </div></section>
+    <section class="section" id="idiomas"><div class="container">
+      <div class="titular"><h2>¿Qué idioma quieres aprender?</h2><p>Los cuatro cursos empiezan desde cero, llegan hasta el nivel A2 y llevan audio.</p></div>
+      <ul class="fichas-idioma"><li><picture><source type="image/avif" srcset="/assets/flashy/de.avif?v=20261226" /><img src="/assets/flashy/de.png?v=20261226" alt="" width="460" height="460" loading="lazy" decoding="async" /></picture><div><h3>Alemán</h3><p>Cada sustantivo aparece con su der, die o das, para que lo aprendas de una vez.</p><p class="ficha-enlaces"><a class="probar" href="#prueba" data-probar="de">Probar<span class="oculto">: Alemán</span></a><a href="/vocabulario/aleman/">Vocabulario A1</a><a href="/der-die-das/">Test de artículos</a></p></div></li><li><picture><source type="image/avif" srcset="/assets/flashy/en.avif?v=20261226" /><img src="/assets/flashy/en.png?v=20261226" alt="" width="460" height="460" loading="lazy" decoding="async" /></picture><div><h3>Inglés</h3><p>De los saludos al trabajo, los viajes y las conversaciones de verdad.</p><p class="ficha-enlaces"><a class="probar" href="#prueba" data-probar="en">Probar<span class="oculto">: Inglés</span></a><a href="/duelo/">Duelo en inglés</a></p></div></li><li><picture><source type="image/avif" srcset="/assets/flashy/fr.avif?v=20261226" /><img src="/assets/flashy/fr.png?v=20261226" alt="" width="460" height="460" loading="lazy" decoding="async" /></picture><div><h3>Francés</h3><p>Palabras y frases para la calle, la casa, los estudios y el trabajo.</p><p class="ficha-enlaces"><a class="probar" href="#prueba" data-probar="fr">Probar<span class="oculto">: Francés</span></a><a href="/duelo/">Duelo en francés</a></p></div></li><li><picture><source type="image/avif" srcset="/assets/flashy/bg.avif?v=20261226" /><img src="/assets/flashy/bg.png?v=20261226" alt="" width="460" height="460" loading="lazy" decoding="async" /></picture><div><h3>Búlgaro</h3><p>Empieza por el alfabeto cirílico. Más de 1.000 palabras y frases.</p><p class="ficha-enlaces"><a class="probar" href="#prueba" data-probar="bg">Probar<span class="oculto">: Búlgaro</span></a><a href="/aprender-bulgaro/">Guía para empezar</a><a href="/alfabeto-bulgaro/">Alfabeto</a></p></div></li></ul>
+      <p class="pie-de-seccion">¿Tu idioma no es el español? La app también está en inglés, alemán, francés, búlgaro, japonés y chino.</p>
+    </div></section>
+    <section class="section alterna" id="como"><div class="container">
+      <div class="titular"><h2>Cada tema, en tres pasos</h2></div>
+      <ol class="pasos"><li><span class="telefono"><picture><source type="image/avif" srcset="/assets/capturas/es/tarjeta.avif?v=20261226" /><img src="/assets/capturas/es/tarjeta.jpg?v=20261226" alt="Tarjeta de alemán girada: «Guten Morgen!», su traducción y una frase de ejemplo" width="560" height="1218" loading="lazy" decoding="async" /></picture></span><h3><span>1</span>Estudia</h3><p>Desliza la tarjeta a la derecha si sabías la palabra y a la izquierda si no. Cada una trae su audio y una frase de ejemplo.</p></li><li><span class="telefono"><picture><source type="image/avif" srcset="/assets/capturas/es/practica.avif?v=20261226" /><img src="/assets/capturas/es/practica.jpg?v=20261226" alt="Ejercicio de práctica: escuchar y elegir la palabra en alemán" width="560" height="1218" loading="lazy" decoding="async" /></picture></span><h3><span>2</span>Practica</h3><p>Elige, escucha, escribe y di las palabras en voz alta. Al final, una ronda contra el reloj.</p></li><li><span class="telefono"><picture><source type="image/avif" srcset="/assets/capturas/es/examen.avif?v=20261226" /><img src="/assets/capturas/es/examen.jpg?v=20261226" alt="Examen de RivalWord, con la cadena de aciertos" width="560" height="1218" loading="lazy" decoding="async" /></picture></span><h3><span>3</span>Examínate</h3><p>¿Es la traducción correcta o es una trampa? Acierta quince seguidas y el tema es tuyo.</p></li></ol>
+      <p class="pie-de-seccion">Después, cada palabra vuelve a salir justo antes de que la olvides. Ese repaso es lo que hace que se quede.</p>
+    </div></section>
+    <section class="section" id="prueba"><div class="container prueba">
+      <div class="prueba-texto"><h2>Pruébalo ahora, sin instalar nada</h2><p>Cuatro palabras y un miniexamen, como en la app.</p>
+        <div class="chips" role="group" aria-label="Idioma"><button type="button" data-lengua="de" aria-pressed="true">Alemán</button><button type="button" data-lengua="en" aria-pressed="false">Inglés</button><button type="button" data-lengua="fr" aria-pressed="false">Francés</button><button type="button" data-lengua="bg" aria-pressed="false">Búlgaro</button></div></div>
+      <div class="mesa" id="demo"><div class="naipe"><span class="naipe-emoji" aria-hidden="true">👋</span><strong lang="de">Hallo</strong><p>Hola</p></div>
+        <noscript><p>Para jugar la demo hace falta JavaScript. La app funciona sin él.</p></noscript></div>
+      <script type="application/json" id="demo-datos">{"lengua":"es","textos":{"elige":"Idioma","oir":"Escuchar","toca":"Toca la tarjeta para ver qué significa","desliza":"Ahora desliza la tarjeta o usa los botones","no":"No lo sabía","si":"Lo sabía","tarjeta":"Tarjeta {n} de {t}","fin":"Ya has visto las cuatro. ¿Te las sabes?","examen":"Hacer el miniexamen","significa":"significa","pregunta":"¿Es la traducción correcta?","trampa":"Es trampa","correcta":"Es correcta","cadena":"{n} de {t} seguidas","bien":"¡Eso es!","mal":"No era así: «{a}» significa «{b}».","sigue":"Siguiente","gana":"¡Cadena completa!","gana_p":"En la app son quince seguidas, y cada tema tiene su examen.","pierde":"Se ha soltado la cadena","pierde_p":"Pasa mucho la primera vez. En la app repasas lo que has fallado y lo vuelves a intentar.","otra":"Intentarlo otra vez","descarga":"Seguir en la app"},"palabras":[{"emoji":"👋","es":"Hola","en":"Hello","de":"Hallo","fr":"Bonjour","bg":"Здравей","lectura":{"bg":"Zdravey"}},{"emoji":"🏠","es":"la casa","en":"house","de":"das Haus","fr":"la maison","bg":"къща","lectura":{"bg":"kashta"}},{"emoji":"💧","es":"el agua","en":"water","de":"das Wasser","fr":"l’eau","bg":"вода","lectura":{"bg":"voda"}},{"emoji":"🤝","es":"el amigo","en":"friend","de":"der Freund","fr":"l’ami","bg":"приятел","lectura":{"bg":"priyatel"}},{"emoji":"🍞","es":"el pan","en":"bread","de":"das Brot","fr":"le pain","bg":"хляб","lectura":{"bg":"hlyab"}},{"emoji":"🙏","es":"Gracias","en":"Thank you","de":"Danke","fr":"Merci","bg":"Благодаря","lectura":{"bg":"Blagodarya"}}],"tienda":"https://apps.apple.com/app/id6815879332?pt=129507713&ct=web-portada&mt=8"}</script>
+    </div></section>
+    <section class="section alterna" id="amigos"><div class="container amigos">
+      <div class="duelo" aria-hidden="true"><picture><source type="image/avif" srcset="/assets/flashy/contento.avif?v=20261226" /><img src="/assets/flashy/contento.png?v=20261226" alt="" width="460" height="460" loading="lazy" decoding="async" /></picture><b>VS</b><picture><source type="image/avif" srcset="/assets/flashy/rival.avif?v=20261226" /><img src="/assets/flashy/rival.png?v=20261226" alt="" width="460" height="460" loading="lazy" decoding="async" /></picture></div>
+      <div><h2>Reta a tus amigos con las palabras que estáis aprendiendo</h2><p>Duelos con cartas, ruleta y una ronda de voz. Los dos jugáis con palabras que ya habéis visto, así que gana quien mejor las recuerda.</p><ul class="formas"><li><h3>En directo</h3><p>Añade a tu amigo con su código y jugad a la vez, cada uno en su iPhone.</p></li><li><h3>Con un enlace</h3><p>Juega tu parte, mándale el enlace y que intente superarte cuando pueda.</p></li><li><h3>Cara a cara</h3><p>Dos personas y un solo iPhone encima de la mesa.</p></li></ul><p>También hay una liga semanal, de Bronce a Leyenda, y un bot para entrenar cuando no hay nadie. No hay chat.</p><a class="button claro" href="/duelo/">Jugar un duelo de 60 segundos en la web</a></div>
+    </div></section>
+    <section class="section" id="temas"><div class="container dos">
+      <div><h2>Más formas de practicar</h2><ul class="cosas"><li><h3>Habla con Flashy</h3><p>Treinta conversaciones de la vida real: en el café, en el médico, en el aeropuerto. En voz alta o por escrito.</p></li><li><h3>En el Apple Watch</h3><p>Repasa desde la muñeca, aunque no lleves el iPhone encima.</p></li><li><h3>Sin abrir la app</h3><p>Un widget con tu racha, lo que te toca repasar y la frase del día.</p></li><li><h3>Partidas cortas</h3><p>Reto del día, Supervivencia, Contrarios, Frases y Artículos, para cuando tienes dos minutos.</p></li><li><h3>Tu progreso, a salvo</h3><p>Se guarda una copia en tu iCloud. Si cambias de iPhone, la recuperas al instalar la app.</p></li></ul></div>
+      <div class="temas"><h2>Qué vas a aprender</h2><p>Cada curso se divide en mundos, y cada mundo en temas cortos. Estos son algunos:</p><ul class="etiquetas"><li>Primeros pasos</li><li>El hogar</li><li>La ciudad</li><li>El mundo natural</li><li>Vida profesional</li><li>Dinero y negocios</li></ul>
+        <p>Y al llegar al nivel A2:</p><ul class="etiquetas"><li>Tu día a día</li><li>Gente y emociones</li><li>Conversación real</li><li>Vida práctica</li></ul><p>Aparte hay packs para situaciones concretas, que se compran una sola vez: viaje, trabajo, salud, logística, hostelería y obra.</p></div>
+    </div></section>
+    <section class="section alterna" id="pro"><div class="container pro">
+      <div class="titular"><h2>Empieza gratis. Hazte Pro si quieres ir sin límites</h2><p>Al terminar tu primera lección tienes 7 días de Pro de regalo, sin tarjeta.</p></div>
+      <table class="planes"><thead><tr><th scope="col">Qué incluye</th><th scope="col">Gratis</th><th scope="col">Pro</th></tr></thead><tbody><tr><th scope="row">Mundos del curso</th><td>Los 2 primeros</td><td>Todos</td></tr><tr><th scope="row">Duelos con amigos y liga</th><td>Sí</td><td>Sí</td></tr><tr><th scope="row">Corazones para los exámenes</th><td>3, y vuelve uno cada 4 horas</td><td>Ilimitados</td></tr><tr><th scope="row">Habla con Flashy</th><td>1 conversación al día</td><td>Ilimitadas</td></tr><tr><th scope="row">Repaso de tus fallos</th><td>No</td><td>Sí</td></tr><tr><th scope="row">Recuperar una racha perdida</th><td>No</td><td>Una vez al mes</td></tr></tbody></table>
+      <p class="pie-de-seccion">Pro cuesta 3,99 € al mes o 24,99 € al año, con 7 días de prueba en el plan anual. Fuera de España, el precio es el que marque tu App Store.</p><a class="button" href="https://apps.apple.com/app/id6815879332?pt=129507713&amp;ct=web-portada&amp;mt=8">Descargar y empezar gratis</a>
+    </div></section>
+    <section class="section" id="herramientas"><div class="container">
+      <div class="titular"><h2>Herramientas y guías gratis</h2><p>Funcionan en el móvil y en el ordenador, sin cuenta y sin anuncios.</p></div><ul class="mas"><li><a href="/duelo/">Duelo de palabras<small>60 segundos, y retas con un enlace</small></a></li><li><a href="/der-die-das/">Der, die o das<small>Test con las reglas que funcionan</small></a></li><li><a href="/vocabulario/aleman/">Vocabulario alemán A1<small>Con artículo, plural y PDF</small></a></li><li><a href="/tu-nombre-en-japones/">Tu nombre en japonés<small>En katakana, con sonido e imagen</small></a></li><li><a href="/aprender-bulgaro/">Aprender búlgaro desde cero<small>Por dónde empezar, paso a paso</small></a></li><li><a href="/aprender-bulgaro/mejores-apps/">Apps para aprender búlgaro<small>Comparadas, con sus pros y contras</small></a></li><li><a href="/blog/como-recordar-vocabulario/">Cómo recordar vocabulario<small>Qué funciona y qué no</small></a></li><li><a href="/herramientas/">Ver todas las herramientas<small>Alfabetos, tablas, tests y listas</small></a></li></ul>
+    </div></section>
+    <section class="section alterna" id="preguntas"><div class="container preguntas">
+      <h2>Preguntas frecuentes</h2><div id="faq"><details><summary>¿Cuánto cuesta RivalWord?</summary><p>Descargarla y jugar es gratis: tienes los dos primeros mundos de cada curso, los duelos y la liga. Pro abre todo lo demás por 3,99 € al mes o 24,99 € al año.</p></details><details><summary>¿Puedo empezar desde cero?</summary><p>Sí. Y si ya sabes algo, al entrar haces una prueba de cinco tarjetas y empiezas más adelante según lo que aciertes.</p></details><details><summary>¿Hace falta crear una cuenta?</summary><p>No para estudiar. Solo para añadir amigos y jugar la liga, y entonces entras con tu cuenta de Apple.</p></details><details><summary>¿Tiene anuncios?</summary><p>Ninguno que salte solo. En la versión gratis puedes ver un vídeo a cambio de un premio, y siempre lo decides tú. Con Pro no hay vídeos.</p></details><details><summary>¿Está en Android?</summary><p>Todavía no. RivalWord es para iPhone y iPad con iOS 17 o posterior, y para Apple Watch con watchOS 10 o posterior. En Android puedes usar las herramientas gratis de esta web.</p></details><details><summary>¿Pierdo mi progreso si cambio de iPhone?</summary><p>No. La app guarda una copia en tu iCloud y te ofrece recuperarla al instalarla en el iPhone nuevo.</p></details></div>
+    </div></section>
+    <section class="heroe cierre"><div class="container"><picture><source type="image/avif" srcset="/assets/flashy/contento.avif?v=20261226" /><img src="/assets/flashy/contento.png?v=20261226" alt="" width="460" height="460" loading="lazy" decoding="async" /></picture>
+      <div><h2>Cinco minutos hoy, y mañana te acordarás</h2><p class="entrada">Descarga RivalWord, elige idioma y juega tu primera lección.</p><a class="button amarillo" href="https://apps.apple.com/app/id6815879332?pt=129507713&amp;ct=web-portada&amp;mt=8">Descargar gratis</a><p class="heroe-nota">Para iPhone, iPad y Apple Watch</p></div>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="container"><div class="pie-marca"><a class="brand" href="/"><img src="/assets/icono-marca.jpg?v=20261226" alt="" width="40" height="40" /><span>RivalWord</span></a><p>La app para aprender idiomas jugando con tus amigos. Para iPhone, iPad y Apple Watch.</p><a class="button button-small" href="https://apps.apple.com/app/id6815879332?pt=129507713&amp;ct=web-portada&amp;mt=8">Descargar gratis</a></div><nav class="pie-mapa" aria-label="Mapa de la web"><div><p>La app</p><ul><li><a href="#como">Cómo funciona</a></li><li><a href="#idiomas">Idiomas</a></li><li><a href="#prueba">Pruébala aquí</a></li><li><a href="#amigos">Duelos con amigos</a></li><li><a href="#pro">Gratis y Pro</a></li><li><a href="#preguntas">Preguntas</a></li></ul></div><div><p>Herramientas gratis</p><ul><li><a href="/herramientas/">Ver todas</a></li><li><a href="/duelo/">Duelo de palabras</a></li><li><a href="/der-die-das/">Der, die o das</a></li><li><a href="/tu-nombre-en-japones/">Tu nombre en japonés</a></li><li><a href="/alfabeto-bulgaro/">Alfabeto búlgaro</a></li><li><a href="/hiragana/">Hiragana</a></li></ul></div><div><p>Vocabulario y guías</p><ul><li><a href="/vocabulario/aleman/">Vocabulario alemán</a></li><li><a href="/vocabulario/bulgaro/">Vocabulario búlgaro</a></li><li><a href="/vocabulario/japones/">Vocabulario japonés</a></li><li><a href="/aprender-bulgaro/">Aprender búlgaro</a></li><li><a href="/blog/">Blog</a></li></ul></div><div><p>Ayuda</p><ul><li><a href="/support/">Soporte</a></li><li><a href="/prensa/">Prensa</a></li><li><a href="/privacy/">Privacidad</a></li><li><a href="/terms/">Términos</a></li><li><a href="/cookies/">Cookies</a></li></ul></div></nav><div class="pie-base"><span>© 2026 RivalWord</span><nav aria-label="Cambiar de idioma"><a href="/" hreflang="es" lang="es" aria-current="true">Español</a><a href="/en/learn-languages/" hreflang="en" lang="en">English</a><a href="/de/sprachen-lernen/" hreflang="de" lang="de">Deutsch</a><a href="/fr/apprendre-une-langue/" hreflang="fr" lang="fr">Français</a><a href="/bg/nauchi-ezik/" hreflang="bg" lang="bg">Български</a></nav></div></div></footer>
+  <div class="barra-descarga" id="barra" inert><a class="button" href="https://apps.apple.com/app/id6815879332?pt=129507713&amp;ct=web-portada&amp;mt=8">Descargar gratis</a></div>
+</body>
 </html>

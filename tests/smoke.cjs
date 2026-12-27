@@ -5,142 +5,66 @@
 const { chromium } = require("playwright");
 const { default: AxeBuilder } = require("@axe-core/playwright");
 const assert = require("node:assert/strict");
+const SITE = process.env.SITE_URL || "http://127.0.0.1:4173";
+const PORTADAS = ["/", "/en/learn-languages/", "/de/sprachen-lernen/", "/fr/apprendre-une-langue/", "/bg/nauchi-ezik/"];
 (async () => {
-  const browser = await chromium.launch({
-    headless: true,
-    channel: process.env.BROWSER_CHANNEL || "chrome",
-  });
-  const mainContext = await browser.newContext();
-  const page = await mainContext.newPage();
+  const browser = await chromium.launch({ headless: true, channel: process.env.BROWSER_CHANNEL || "chrome" });
+  const page = await (await browser.newContext()).newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto(process.env.SITE_URL || "http://127.0.0.1:4173");
-  assert.equal(await page.getByRole("heading", { level: 1 }).count(), 1);
-  await page
-    .getByRole("button", { name: "Retos por enlace", exact: true })
-    .click({ timeout: 3000 });
-  assert.match(await page.locator("#social-panel").innerText(), /a su ritmo/);
-  await page.getByRole("button", { name: "Cara a cara", exact: true }).click();
-  assert.match(await page.locator("#social-panel").innerText(), /mismo iPhone/);
-  await page.getByRole("button", { name: "Amigos", exact: true }).click();
-  assert.match(await page.locator("#social-panel").innerText(), /código/);
-  await page.getByRole("button", { name: "Empezar demo", exact: true }).click();
-  for (const answer of ["Hola", "Gracias", "Amigo"]) {
-    await page.getByRole("button", { name: answer, exact: true }).click();
-    await page.getByRole("button", { name: /Siguiente|Ver resultado/ }).click();
-  }
-  assert.match(await page.locator("#quiz").innerText(), /3 de 3/);
-  await page.getByRole("button", { name: "Volver a jugar" }).click();
-  assert.match(await page.locator("#quiz").innerText(), /1 de 3/);
-  await page.getByRole("button", { name: "Adiós", exact: true }).click();
-  assert.match(await page.locator("#quiz-feedback").innerText(), /Hola/);
-  await page.getByRole("button", { name: "Francés", exact: true }).click();
-  assert.match(await page.locator("#flash-word").innerText(), /Bonjour/);
-  await page.getByRole("button", { name: "Mostrar traducción" }).click();
-  assert.match(await page.locator("#flash-translation").innerText(), /Hola/);
-  await page.locator(".flashcard").scrollIntoViewIfNeeded();
-  const card = await page.locator(".flashcard").boundingBox();
-  await page.mouse.move(card.x + 70, card.y + 150);
-  await page.mouse.down();
-  await page.mouse.move(card.x + 180, card.y + 150, { steps: 8 });
-  await page.mouse.up();
-  await page.waitForFunction(
-    () => document.querySelector("#flash-word").textContent === "Merci",
-  );
-  const question = page.locator("#faq summary").first();
-  await question.focus();
-  await page.keyboard.press("Enter");
-  assert.equal(
-    await page.locator("#faq details").first().getAttribute("open"),
-    "",
-  );
-  for (const width of [320, 390, 768, 1024, 1440, 1920]) {
-    await page.setViewportSize({ width, height: 1000 });
-    assert.equal(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-      true,
-      `overflow at ${width}`,
+
+  for (const ruta of PORTADAS) {
+    await page.goto(SITE + ruta);
+    assert.equal(await page.getByRole("heading", { level: 1 }).count(), 1);
+    for (const width of [320, 390, 768, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 1000 });
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `overflow in ${ruta} at ${width}`);
+    }
+    const broken = await page.evaluate(() =>
+      [...document.querySelectorAll('a[href^="#"]')].filter((a) => !document.getElementById(a.getAttribute("href").slice(1))).map((a) => a.outerHTML),
     );
+    assert.deepEqual(broken, []);
+    for (const img of await page.locator("img[loading=lazy]").all()) await img.scrollIntoViewIfNeeded();
+    await page.evaluate(() => Promise.all([...document.images].map((i) => i.decode())));
+    for (const colorScheme of ["light", "dark"]) {
+      await page.emulateMedia({ colorScheme });
+      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+      assert.deepEqual(results.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) })), [], `accessibility in ${ruta}, ${colorScheme}`);
+    }
   }
-  await page.setViewportSize({ width: 1440, height: 1000 });
-  assert.equal(
-    await page.getByRole("button", { name: "Abrir menú" }).isVisible(),
-    false,
-  );
+
+  // Four cards and a four-question exam. The right answer depends on the pair shown, so it is read from the page data.
+  await page.goto(SITE);
+  await page.getByRole("button", { name: "Francés", exact: true }).click();
+  for (let i = 0; i < 4; i++) {
+    await page.locator("#demo .naipe").click();
+    await page.locator("#demo .mando-si:enabled").click();
+    await page.waitForFunction((n) => document.querySelector("#demo .fin") || document.querySelector("#demo .paso").textContent.includes(String(n)), i + 2);
+  }
+  await page.getByRole("button", { name: "Hacer el miniexamen" }).click();
+  for (let i = 0; i < 4; i++) {
+    const buena = await page.evaluate(() => {
+      const datos = JSON.parse(document.querySelector("#demo-datos").textContent);
+      const palabra = document.querySelector("#demo .naipe strong").textContent;
+      return datos.palabras.find((p) => p.fr === palabra).es === document.querySelector("#demo .otra-palabra").textContent;
+    });
+    await page.locator(buena ? "#demo .mando-si" : "#demo .mando-no").click();
+  }
+  assert.match(await page.locator("#demo").innerText(), /Cadena completa/);
+
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole("button", { name: "Abrir menú" }).click();
-  await page
-    .locator("#navigation")
-    .getByRole("link", { name: "La Arena" })
-    .click();
-  assert.equal(
-    await page
-      .getByRole("button", { name: "Abrir menú" })
-      .getAttribute("aria-expanded"),
-    "false",
-  );
-  for (const width of [390, 1440]) {
-    await page.setViewportSize({ width, height: 1000 });
-    const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-      .analyze();
-    assert.deepEqual(
-      results.violations.map((v) => ({
-        id: v.id,
-        nodes: v.nodes.map((n) => n.target),
-      })),
-      [],
-      `accessibility at ${width}`,
-    );
-  }
-  const broken = await page.evaluate(() =>
-    [...document.querySelectorAll('a[href^="#"]')]
-      .filter((a) => !document.getElementById(a.getAttribute("href").slice(1)))
-      .map((a) => a.outerHTML),
-  );
-  assert.deepEqual(broken, []);
-  for (const img of await page.locator("img[loading=lazy]").all())
-    await img.scrollIntoViewIfNeeded();
-  await page.evaluate(() =>
-    Promise.all([...document.images].map((i) => i.decode())),
-  );
-  assert.deepEqual(
-    await page.evaluate(() =>
-      [...document.images]
-        .filter((i) => !i.complete || !i.naturalWidth)
-        .map((i) => i.src),
-    ),
-    [],
-  );
+  await page.locator("#menu").getByRole("link", { name: "Pro", exact: true }).click();
+  assert.equal(await page.locator("#menu").evaluate((m) => m.matches(":popover-open")), false);
+  assert.match(page.url(), /#pro$/);
   assert.deepEqual(errors, []);
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.evaluate(() => {
-    document.activeElement.blur();
-    window.scrollTo({ top: 0, behavior: "instant" });
-  });
-  await page.screenshot({ path: "/tmp/rivalword-desktop.png", fullPage: true });
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: "/tmp/rivalword-mobile.png", fullPage: true });
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  const plain = await context.newPage();
-  await plain.goto(process.env.SITE_URL || "http://127.0.0.1:4173");
-  assert.equal(
-    await plain.getByRole("heading", { level: 1 }).isVisible(),
-    true,
-  );
-  assert.equal(
-    await plain
-      .locator("#navigation")
-      .getByRole("link", { name: "La Arena" })
-      .isVisible(),
-    true,
-  );
+
+  const plain = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
+  await plain.goto(SITE);
+  assert.equal(await plain.getByRole("heading", { level: 1 }).isVisible(), true);
+  assert.equal(await plain.locator(".hero-store").isVisible(), true);
   await browser.close();
-  console.log(
-    "PASS: demos, social explorer, mobile menu, 6 widths, accessibility, links, images, no-JS and console.",
-  );
+  console.log("PASS: 5 front pages, 6 widths, accessibility in both themes, links, images, demo, menu, no-JS and console.");
 })().catch((e) => {
   console.error(e);
   process.exit(1);
