@@ -1,0 +1,13 @@
+/* La felicitación secreta: quien la manda y quien la adivina. */
+.felicita { max-width: 640px; margin: 20px auto 10px; }
+.felicita .campo select { width: 100%; min-height: 60px; padding: 10px 20px; border: 2px solid var(--line); border-radius: 18px; background: var(--bg-2); color: var(--text); font: 800 20px Nunito, system-ui, sans-serif; }
+.felicita .campos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .felicita .campos .campo { margin: 0; max-width: none; min-width: 0; }
+.felicita .racha { margin: 0 0 8px; text-align: center; font-weight: 800; }
+.editorial-shell .felicita .naipe .naipe-palabra:lang(ko) { word-break: keep-all; }
+.felicita .opcion span::first-letter { text-transform: uppercase; }
+.felicita .opciones { grid-template-columns: 1fr 1fr; }
+.felicita .naipe.acierto { animation: salta .5s; }
+@keyframes salta { 40% { transform: scale(1.05) rotate(-1.5deg); } }
+.tabla-anio td:last-child { width: 56px; } .muda { display: none !important; }
+@media (max-width: 520px) { .felicita .campos { grid-template-columns: 1fr; } .felicita .opcion { padding: 10px; gap: 9px; font-size: 16px; } .felicita .opcion b { width: 28px; height: 28px; } .tabla-anio td, .tabla-anio th { padding-inline: 6px; } }
+@media (prefers-reduced-motion: reduce) { .felicita .naipe.acierto { animation: none; } }
