@@ -9,5 +9,7 @@
 .felicita .naipe.acierto { animation: salta .5s; }
 @keyframes salta { 40% { transform: scale(1.05) rotate(-1.5deg); } }
 .tabla-anio td:last-child { width: 56px; } .muda { display: none !important; }
-@media (max-width: 520px) { .felicita .campos { grid-template-columns: 1fr; } .felicita .opcion { padding: 10px; gap: 9px; font-size: 16px; } .felicita .opcion b { width: 28px; height: 28px; } .tabla-anio td, .tabla-anio th { padding-inline: 6px; } }
+@media (max-width: 520px) { .felicita .campos { grid-template-columns: 1fr; } .felicita .opcion { padding: 10px; gap: 9px; font-size: 16px; } .felicita .opcion b { width: 28px; height: 28px; } .tabla-anio, .tabla-anio tbody { display: block; } .tabla-anio thead { display: none; }
+  .tabla-anio tr { display: grid; grid-template-columns: 1fr 48px; column-gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .tabla-anio td { grid-column: 1; padding: 0; border: 0; overflow-wrap: anywhere; } .tabla.tabla-anio td:last-child { grid-area: 1 / 2 / span 3; width: auto; } }
 @media (prefers-reduced-motion: reduce) { .felicita .naipe.acierto { animation: none; } }
